@@ -76,7 +76,7 @@
     background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
     display: flex; flex-direction: column;
   }
-  .game.wide { grid-column: 1 / -1; }
+  .game.wide, .game.hero { grid-column: 1 / -1; }
   .cover { position: relative; aspect-ratio: 16 / 9; background: #111 center / cover no-repeat; }
   .cover img.title { position: absolute; inset: 0; margin: auto; width: 78%; filter: drop-shadow(0 6px 12px rgba(0,0,0,.35)); }
   .game-body { padding: 20px 22px 24px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
@@ -85,6 +85,11 @@
   .tag { font-size: 13px; padding: 4px 10px; border-radius: 999px; background: var(--card-2); border: 1px solid var(--line); color: var(--muted); }
   .tag b { color: var(--text); font-weight: 500; }
   .game-body p { margin: 0; color: #d6d6da; }
+  .feats { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 15px; color: #d6d6da; }
+  .feats li { padding-left: 28px; position: relative; }
+  .feats li .ic { position: absolute; left: 0; }
+  .feats b { color: var(--text); font-weight: 500; }
+  .game-body p.note { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; }
   .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .shots button { padding: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; cursor: zoom-in; background: none; }
   .shots img { aspect-ratio: 16 / 9; object-fit: cover; width: 100%; transition: transform .2s; }
@@ -130,6 +135,7 @@
   @media (min-width: 820px) {
     .game.wide { display: grid; grid-template-columns: 1.15fr 1fr; }
     .game.wide .cover { aspect-ratio: auto; min-height: 100%; }
+    .game.hero .game-body { padding: 26px 30px 30px; }
   }
   @media (max-width: 520px) {
     header { padding-top: 60px; }
@@ -162,7 +168,35 @@
     <div class="cat-block">
       <h3 class="cat" data-i18n="catGames">Игры</h3>
       <div class="grid">
-        <article class="game wide">
+        <article class="game hero">
+          <div class="cover" style="background-image:url(images/mge-logo.webp); aspect-ratio: 1600 / 1124" role="img" aria-label="Five Nights at MGE Brothers"></div>
+          <div class="game-body">
+            <h4>Five Nights at MGE Brothers</h4>
+            <div class="tags">
+              <span class="tag"><span data-i18n="genre">Жанр</span>: <b data-i18n="mgeGenre">хоррор в стиле FNaF</b></span>
+              <span class="tag"><span data-i18n="playtime">Прохождение</span>: <b data-i18n="mgeTime">около часа</b></span>
+              <span class="tag"><span data-i18n="platforms">Платформы</span>: <b data-i18n="mishkaPlatforms">ПК (Windows), Android</b></span>
+            </div>
+            <p data-i18n="mgeDesc">На фурри-фестиваль напали МГЕ братки! Вы — неравнодушный фурчик, который выжил по чистой случайности, и неожиданно на помощь вам приходит один из МГЕ братьев. Сможете ли вы пережить встречу со всеми братками? Почему один из них решил помочь? И какие тайны скрывает фурри-фестиваль?</p>
+            <ul class="feats">
+              <li><span class="ic">🎮</span><b data-i18n="mgeF1t">Выживание вдвоём.</b> <span data-i18n="mgeF1">Геймплей в духе One Night at Flumpty's 3 вместе с напарником.</span></li>
+              <li><span class="ic">🎓</span><b data-i18n="mgeF2t">Не симулятор сидения в офисе.</b> <span data-i18n="mgeF2">Сюжет с секретным лором, кат-сценами и тремя концовками.</span></li>
+              <li><span class="ic">🦊</span><b data-i18n="mgeF3t">Мини-игры.</b> <span data-i18n="mgeF3">Пройдитесь по фурри-фестивалю на своих ногах и найдите его страшный секрет.</span></li>
+              <li><span class="ic">💪</span><b data-i18n="mgeF4t">МГЕ против сосунков.</b> <span data-i18n="mgeF4">Игра трепетно отнеслась к МГЕ-лору братков!</span></li>
+            </ul>
+            <div class="shots">
+              <button type="button"><img src="images/mge-1.webp" alt="" loading="lazy"></button>
+              <button type="button"><img src="images/mge-2.webp" alt="" loading="lazy"></button>
+              <button type="button"><img src="images/mge-3.webp" alt="" loading="lazy"></button>
+            </div>
+            <a class="btn" href="https://t.me/autismgame/40" target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>
+              <span data-i18n="download">Скачать в Telegram</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="game hero">
           <div class="cover" style="background-image:url(images/mishka-bg.jpg)">
             <img class="title" src="images/mishka-title.png" alt="Приключение Мишки">
           </div>
@@ -170,9 +204,17 @@
             <h4 data-i18n="mishkaName">Приключение Мишки</h4>
             <div class="tags">
               <span class="tag"><span data-i18n="genre">Жанр</span>: <b data-i18n="mishkaGenre">платформер</b></span>
+              <span class="tag"><span data-i18n="playtime">Прохождение</span>: <b data-i18n="mishkaTime">± 30 минут чистого экшена</b></span>
               <span class="tag"><span data-i18n="platforms">Платформы</span>: <b data-i18n="mishkaPlatforms">ПК (Windows), Android</b></span>
             </div>
-            <p data-i18n="mishkaDesc">Убогий платформер со смешным сюжетом: жёлтый круг Олег украл киску синего квадрата Миши. Сможете ли вы вернуть Мише его киску?</p>
+            <p data-i18n="mishkaDesc">Дебютный шедевр нашей студии и самый зубодробительный платформер в мире, над которым трудились ровно 2 дня! 😏 Жёлтый круг по имени Олег украл киску у синего квадрата Миши. Играя за Мишу, вам предстоит отправиться в конченое приключение, чтобы вернуть кису и отпиздить Олега 😼</p>
+            <ul class="feats">
+              <li><span class="ic">🔹</span><b data-i18n="mishF1t">Уникальный геймплей.</b> <span data-i18n="mishF1">Безумный мир, где синий квадрат жёстко пиздит жёлтого круга 🤟</span></li>
+              <li><span class="ic">📑</span><b data-i18n="mishF2t">Сюжетный режим.</b> <span data-i18n="mishF2">6 захватывающих уровней 👌</span></li>
+              <li><span class="ic">🏆</span><b data-i18n="mishF3t">Бесконечный режим.</b> <span data-i18n="mishF3">Бейте рекорды, играя за разных персонажей 💅</span></li>
+              <li><span class="ic">🧠</span><b data-i18n="mishF4t">Полный абсурд.</b> <span data-i18n="mishF4">Обкончайтесь от происходящего на экране пиздеца 😘</span></li>
+            </ul>
+            <p class="note" data-i18n="mishNote">Разработчик не несёт ответственности за потерю хромосом. Скачивая игру, вы соглашаетесь с тем, что добровольно решились играть в кривые игры.</p>
             <div class="shots">
               <button type="button"><img src="images/shot-1.jpg" alt="" loading="lazy"></button>
               <button type="button"><img src="images/shot-2.jpg" alt="" loading="lazy"></button>
@@ -231,7 +273,7 @@
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.3 1.8 11.8c-1-.3-1-1 .2-1.5L20.6 3.2c.9-.3 1.6.2 1.3 1.1z"/></svg>
         <span data-i18n="tg">Telegram-канал</span>
       </a>
-      <a class="yt" href="https://youtube.com/@oneeggsoneeggs" target="_blank" rel="noopener">
+      <a class="yt" href="https://youtube.com/@autismgamestudio" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9L15.5 12l-5.8 3.1z"/></svg>
         <span data-i18n="yt">YouTube</span>
       </a>
@@ -254,8 +296,20 @@
       gamesTitle: 'Наши игры', catGames: 'Игры', catRoblox: 'Игры в Roblox',
       mishkaName: 'Приключение Мишки', genre: 'Жанр', platforms: 'Платформы',
       mishkaGenre: 'платформер', mishkaPlatforms: 'ПК (Windows), Android',
-      mishkaDesc: 'Убогий платформер со смешным сюжетом: жёлтый круг Олег украл киску синего квадрата Миши. Сможете ли вы вернуть Мише его киску?',
+      mishkaDesc: 'Дебютный шедевр нашей студии и самый зубодробительный платформер в мире, над которым трудились ровно 2 дня! 😏 Жёлтый круг по имени Олег украл киску у синего квадрата Миши. Играя за Мишу, вам предстоит отправиться в конченое приключение, чтобы вернуть кису и отпиздить Олега 😼',
+      mishkaTime: '± 30 минут чистого экшена',
+      mishF1t: 'Уникальный геймплей.', mishF1: 'Безумный мир, где синий квадрат жёстко пиздит жёлтого круга 🤟',
+      mishF2t: 'Сюжетный режим.', mishF2: '6 захватывающих уровней 👌',
+      mishF3t: 'Бесконечный режим.', mishF3: 'Бейте рекорды, играя за разных персонажей 💅',
+      mishF4t: 'Полный абсурд.', mishF4: 'Обкончайтесь от происходящего на экране пиздеца 😘',
+      mishNote: 'Разработчик не несёт ответственности за потерю хромосом. Скачивая игру, вы соглашаетесь с тем, что добровольно решились играть в кривые игры.',
       download: 'Скачать в Telegram', secret: 'СЕКРЕТ', soon: 'Скоро будет…',
+      playtime: 'Прохождение', mgeGenre: 'хоррор в стиле FNaF', mgeTime: 'около часа',
+      mgeDesc: 'На фурри-фестиваль напали МГЕ братки! Вы — неравнодушный фурчик, который выжил по чистой случайности, и неожиданно на помощь вам приходит один из МГЕ братьев. Сможете ли вы пережить встречу со всеми братками? Почему один из них решил помочь? И какие тайны скрывает фурри-фестиваль?',
+      mgeF1t: 'Выживание вдвоём.', mgeF1: "Геймплей в духе One Night at Flumpty's 3 вместе с напарником.",
+      mgeF2t: 'Не симулятор сидения в офисе.', mgeF2: 'Сюжет с секретным лором, кат-сценами и тремя концовками.',
+      mgeF3t: 'Мини-игры.', mgeF3: 'Пройдитесь по фурри-фестивалю на своих ногах и найдите его страшный секрет.',
+      mgeF4t: 'МГЕ против сосунков.', mgeF4: 'Игра трепетно отнеслась к МГЕ-лору братков!',
       aboutTitle: 'Кто мы такие',
       about1: 'Мы — Autism Game Studio!',
       about2: 'Независимая студия, которая делает настолько глупые проекты, что их не пропускает Play Market. Наши главные принципы как разработчиков:',
@@ -274,8 +328,20 @@
       gamesTitle: 'Our games', catGames: 'Games', catRoblox: 'Roblox games',
       mishkaName: "Mishka's Adventure", genre: 'Genre', platforms: 'Platforms',
       mishkaGenre: 'platformer', mishkaPlatforms: 'PC (Windows), Android',
-      mishkaDesc: "A janky platformer with a hilarious story: Oleg the yellow circle stole the kitty of Misha the blue square. Can you get Misha's kitty back?",
+      mishkaDesc: "Our studio's debut masterpiece and the most bone-crushing platformer in the world, made in exactly 2 days! 😏 Oleg the yellow circle stole the kitty of Misha the blue square. Playing as Misha, you set off on an unhinged adventure to get the kitty back and beat the crap out of Oleg 😼",
+      mishkaTime: '± 30 minutes of pure action',
+      mishF1t: 'Unique gameplay.', mishF1: 'A crazy world where a blue square brutally beats up a yellow circle 🤟',
+      mishF2t: 'Story mode.', mishF2: '6 thrilling levels 👌',
+      mishF3t: 'Endless mode.', mishF3: 'Chase high scores playing as different characters 💅',
+      mishF4t: 'Total absurdity.', mishF4: 'Lose your mind over the chaos on screen 😘',
+      mishNote: 'The developer is not responsible for any lost chromosomes. By downloading the game, you agree that you voluntarily chose to play janky games.',
       download: 'Download on Telegram', secret: 'SECRET', soon: 'Coming soon…',
+      playtime: 'Playtime', mgeGenre: 'FNaF-style horror', mgeTime: 'about an hour',
+      mgeDesc: "The MGE brothers have attacked a furry festival! You're a caring little furry who survived by pure luck, and out of nowhere one of the MGE brothers comes to help you. Can you survive meeting all the brothers? Why did one of them decide to help? And what secrets does the furry festival hide?",
+      mgeF1t: 'Survive as a duo.', mgeF1: "Gameplay in the spirit of One Night at Flumpty's 3, together with a partner.",
+      mgeF2t: 'Not an office-sitting simulator.', mgeF2: 'A story with secret lore, cutscenes and three endings.',
+      mgeF3t: 'Minigames.', mgeF3: 'Walk around the furry festival on your own feet and uncover its terrible secret.',
+      mgeF4t: 'MGE vs. scrubs.', mgeF4: 'The game treats the MGE brothers lore with loving care!',
       aboutTitle: 'Who we are',
       about1: "We're Autism Game Studio!",
       about2: "An independent studio making projects so dumb that Play Market won't let them in. Our core pillars as developers:",
